@@ -1,0 +1,283 @@
+/* General reset and centering the card on screen */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Targeting the main container div. 
+  Since the root div in your JSX has no class, we target the first div 
+  inside the React root or you can add className="card" to your main div.
+*/
+#root > div {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: #ffffff;
+  width: 320px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Header Section (Team vs Team & Overs) --- */
+/* Selects the first div that holds logo and overs */
+#root > div > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.teamLogo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.overs {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- Batsmen Section --- */
+.batsmenScore {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.batsmenScore > div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.batsmenScore > div:last-child {
+  margin-bottom: 0;
+}
+
+.batsmen1, .batsmen2 {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.batsmen1Score, .batsmen2Score {
+  font-family: monospace; /* Monospace aligns numbers better */
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffca28; /* Gold color for scores */
+}
+
+/* --- Run Rate Section --- */
+.runrate {
+  font-size: 0.85rem;
+  color: #cfd8dc;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.runrate span {
+  font-weight: bold;
+  color: #fff;
+}
+
+/* --- Bowler Section --- */
+.bowlerScore {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding: 0 5px;
+}
+
+/* --- Timeline Section (The Balls) --- */
+.timeline {
+  display: flex;
+  /* justify-content: space-between; */
+  gap: 8px;
+}
+
+.timeline > div {
+  width: 36px;
+  height: 36px;
+  background-color: #ffffff;
+  color: #1e3c72;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.timeline > div:hover {
+  transform: scale(1.1);
+  cursor: default;
+}
+
+/* Optional: Make Wicket balls look different (requires manual targeting if no class exists) */
+/* This targets the 4th child (W) in your specific example */
+
+
+/* --- Input & Button Section --- */
+.input {
+  width: 80%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #1e3c72;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
+}
+
+button {
+  width: 10%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: none;
+  background: #8679c9;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* --- Total Score Section --- */
+.total {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.total span {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffca28;
+}
+
+/* --- Extra Ball Buttons --- */
+.wide,
+.wicket,
+.noball {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* Wide */
+.wide {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+  color: #ffffff;
+}
+
+.wide:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* Wicket */
+.wicket {
+  background: linear-gradient(135deg, #e53935, #b71c1c);
+  color: #ffffff;
+}
+
+.wicket:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* No Ball */
+.noball {
+  background: linear-gradient(135deg, #ffca28, #ffa000);
+  color: #1a1a1a;
+}
+
+.noball:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* --- Extra Controls Wrapper --- */
+.extra-controls {
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: center;       /* center vertically */
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Common button styling (already matches your theme) */
+.extra-controls button {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.extra-controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* Wide */
+.wide {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+  color: #ffffff;
+}
+
+/* No Ball */
+.noball {
+  background: linear-gradient(135deg, #ffca28, #ffa000);
+  color: #1a1a1a;
+}
+
+/* Wicket */
+.wicket {
+  background: linear-gradient(135deg, #e53935, #b71c1c);
+  color: #ffffff;
+}
